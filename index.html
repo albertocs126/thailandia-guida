@@ -703,7 +703,39 @@ dialog{border:none;border-radius:24px;max-width:min(94vw,520px);width:100%;max-h
 @media(max-width:760px){body{--head:108px}header{padding:0 14px 46px}nav{top:62px;height:46px;width:100%;justify-content:space-evenly;gap:0}nav button{font-size:15px;padding-inline:10px}.brand svg{width:34px}.brand{font-size:26px}.tools span{display:none}main{display:block}aside{width:100%;height:103px;box-shadow:none}#hero,main:not(.list) #cards{display:none}#bar,.list #bar{margin:0;padding:11px 12px 6px}#summary{padding:0 14px 5px;font-size:14px}#canvas{height:calc(100% - 103px)}#mode,.list #mode{position:fixed;top:auto;bottom:max(18px,env(safe-area-inset-bottom));right:50%;transform:translateX(50%)}#scope{right:10px;top:10px}#legend{left:10px;top:10px;bottom:auto;padding:5px}.float button{padding:9px 11px}.leaflet-control-zoom.leaflet-bar{margin:0 10px 68px}.list aside{height:100%}.list #cards{padding:0 14px 100px}.list article{padding-top:12px}.list .heart{top:22px}.pad{padding:21px}dialog{margin:auto auto 0;border-radius:22px 22px 0 0;max-width:100%}.cover{height:190px}#toast{bottom:88px;width:max-content;max-width:94vw}}
 @media(max-width:370px){#summary{font-size:13px}#summary button{font-size:12px}#filter{padding:9px}#bar{gap:5px}label{padding-inline:7px;gap:4px}#scope button,#legend button{font-size:13px;padding:8px}#scope button:first-child{padding:7px}nav button{font-size:14px}}
 </style>
-<style>#map{background:#eeeee6}.pad .link{margin:4px 0}#mode{bottom:max(18px,env(safe-area-inset-bottom))}@media(min-width:761px){#mode{bottom:auto}}</style><header><div class="brand"><svg viewBox="0 0 42 42" width="42" height="42" fill="currentColor"><circle cx="21" cy="21" r="21"/><path fill="#fff" d="M20 6h2l1 7 6 5-6-1 9 7-10-2 12 8H8l12-8-10 2 9-7-6 1 6-5Z"/><path d="M19 30v-3a2 2 0 014 0v3"/></svg>Thailandia</div><nav></nav><div class="tools"><button id="faves" aria-label="Preferiti" onclick="toggleFav()"><i data-lucide="heart"></i><span>Preferiti</span></button><button onclick="guide()" aria-label="Taccuino"><i data-lucide="notebook-tabs"></i><span>Taccuino</span></button></div></header>
+<style>#map{background:#eeeee6}.pad .link{margin:4px 0}#mode{bottom:max(18px,env(safe-area-inset-bottom))}@media(min-width:761px){#mode{bottom:auto}}</style>
+<style id="iphone-polish">
+/* iPhone standalone layout: keep content below the status bar and above the home indicator */
+@media (max-width:760px) {
+  html, body { width:100%; height:100%; min-height:100%; overflow:hidden; }
+  header {
+    box-sizing:border-box;
+    height:calc(108px + env(safe-area-inset-top, 0px));
+    padding:calc(env(safe-area-inset-top, 0px) + 8px) 14px 46px;
+  }
+  nav { top:calc(62px + env(safe-area-inset-top, 0px)); }
+  main { height:calc(100dvh - 108px - env(safe-area-inset-top, 0px)); min-height:0; }
+  #scope {
+    top:12px; right:12px; left:auto;
+    display:flex; flex-direction:column; align-items:stretch;
+    gap:4px; max-width:142px;
+  }
+  #scope button {
+    justify-content:flex-start; white-space:nowrap;
+    font-size:12px; padding:8px 10px; border-radius:11px;
+  }
+  #scope button:first-child { border:0; border-radius:11px; }
+  #legend { top:12px; bottom:auto; left:12px; padding:3px; }
+  #legend button { font-size:12px; padding:8px 10px; }
+  #mode { bottom:calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .leaflet-control-zoom.leaflet-bar { margin-bottom:calc(68px + env(safe-area-inset-bottom, 0px)); }
+  dialog { max-height:calc(92dvh - env(safe-area-inset-top, 0px)); }
+}
+@media (display-mode:standalone) and (max-width:760px) {
+  header { padding-top:calc(env(safe-area-inset-top, 0px) + 10px); }
+}
+</style>
+<header><div class="brand"><svg viewBox="0 0 42 42" width="42" height="42" fill="currentColor"><circle cx="21" cy="21" r="21"/><path fill="#fff" d="M20 6h2l1 7 6 5-6-1 9 7-10-2 12 8H8l12-8-10 2 9-7-6 1 6-5Z"/><path d="M19 30v-3a2 2 0 014 0v3"/></svg>Thailandia</div><nav></nav><div class="tools"><button id="faves" aria-label="Preferiti" onclick="toggleFav()"><i data-lucide="heart"></i><span>Preferiti</span></button><button onclick="guide()" aria-label="Taccuino"><i data-lucide="notebook-tabs"></i><span>Taccuino</span></button></div></header>
 <main><aside><section id="hero"></section>
 <div id="bar"><label><i data-lucide="search"></i><input id="query" type="search" placeholder="Cerca un luogo" aria-label="Cerca un luogo"></label><button id="filter" onclick="filters()"></button></div>
 <div id="summary"></div>
